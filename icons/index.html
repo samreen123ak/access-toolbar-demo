@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Accessibility Toolbar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#10202b;font:17px/1.35 Verdana,Geneva,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:36px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 14px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ic{border:0;background:none;padding:8px 4px;font:inherit;color:inherit;cursor:pointer;display:grid;justify-items:center;gap:10px;align-content:start;border-radius:8px;overflow-wrap:anywhere}
+.ic:hover{background:#eef3f6}
+.ic:focus-visible{outline:3px solid #b35300;outline-offset:2px}
+.sq{width:72px;height:72px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.sq svg{width:40px;height:40px}
+</style></head><body><main><h1>Accessibility toolbar</h1></main>
+<script src="../access-toolbar.js" data-open="true"></script>
+<script>
+addEventListener('load',function(){
+  var main=document.querySelector('main');
+  document.querySelector('access-toolbar').shadowRoot.querySelectorAll('.b[data-id]').forEach(function(b){
+    if(b.dataset.id==='close')return;
+    var x=document.createElement('button'),s=document.createElement('span'),t=document.createElement('span');
+    x.type='button';x.className='ic';s.className='sq';s.setAttribute('aria-hidden','true');s.style.background=b.style.background||'#24323d';
+    s.append(b.querySelector('svg').cloneNode(true));t.textContent=b.getAttribute('aria-label');
+    x.append(s,t);x.addEventListener('click',function(){AccessToolbar.run(b.dataset.id)});main.append(x);
+  });
+});
+</script></body></html>
