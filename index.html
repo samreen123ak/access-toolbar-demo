@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Access Toolbar Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday, shown to clients
+   IDEA coloured reading overlays: one sentence under different sheets
+   PICTURE five full-width bands setting the same sentence five ways
+   COLOUR white, aubergine ink, overlay yellow / aqua / rose
+   TYPE Atkinson Hyperlegible Next throughout
+   LAYOUT title band, bands edge to edge; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f26);--ink:light-dark(#24103b,#f5effc);--soft:light-dark(#f2ecf9,#281a3a);--line:light-dark(#b9a9cf,#5d4a78);--brand:light-dark(#36176b,#d9c2ff);--on:light-dark(#ffffff,#24103b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.015em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 14px;max-width:68ch}
+.btn{min-height:48px;padding:10px 20px;border:2px solid var(--brand);border-radius:6px;background:var(--brand);color:var(--on);font:600 17px/1.3 "Atkinson Hyperlegible Next",Verdana,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible,.try:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff8a00;outline-offset:3px}
+.sheets{margin:0;padding:0;list-style:none}
+.sheets li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 28px;align-items:center;padding-block:15px;padding-left:max(5vw,16px,(100vw - 1240px)/2);padding-right:max(5vw,16px);margin:0}
+.sheets b{font-size:16px}
+.sheets span{font-size:clamp(19px,2.2vw,28px);line-height:1.25}
+.s1{background:#ffe04a;color:#24103b}
+.s2{background:#000;color:#ffe600}
+.s3{background:#9fe8dd;color:#10302c}
+.s4{background:#36176b;color:#fff}
+.s5{background:#ffc4d8;color:#3a0f22}
+.s1 span{font-size:clamp(25px,3.6vw,44px)!important;font-weight:800}
+.s3 span{letter-spacing:.1em;word-spacing:.25em;font-family:Verdana,sans-serif}
+.s4 span{justify-self:start;border-bottom:7px solid #ff8a00;padding-bottom:3px}
+.s5 mark{background:#ff9d2e;color:#111;padding:0 .15em}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px;margin-top:22px}
+.tool{border-top:2px solid var(--line);padding-top:12px;display:grid;align-content:start;justify-items:start}
+.tool p{margin:0 0 8px;font-size:16px}
+.try{min-height:44px;padding:6px 16px;border:2px solid var(--brand);border-radius:6px;background:transparent;color:var(--brand);font:600 16px/1.2 "Atkinson Hyperlegible Next",Verdana,sans-serif;cursor:pointer}
+.try:hover{background:var(--brand);color:var(--on)}
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px 56px}
+a{color:var(--brand)}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:20px;align-self:start}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:6px;padding:8px 10px;font:16px "Atkinson Hyperlegible Next",Verdana,sans-serif;background:var(--bg);color:var(--ink)}
+pre{overflow-x:auto;background:#24103b;color:#fff;padding:16px;border-radius:8px;font:15px/1.5 ui-monospace,Menlo,monospace}
+.small{font-size:15px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.head,.two,.tools{grid-template-columns:minmax(0,1fr)}.sheets li{grid-template-columns:minmax(0,1fr);padding-block:11px}table{font-size:14px}th,td{padding:8px 6px 8px 0}.stack thead{display:none}.stack tr{display:block;padding-block:8px}.stack td,.stack th{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
+</style>
+<main>
+<section class="band"><div class="in head">
+  <h1>Let every visitor read your website their way</h1>
+  <div><p>The toolbar is open on this page now. Try any button: what changes here is what would change on your own site.</p><button class="btn" id="open-bar" type="button">Open or close the toolbar</button></div>
+</div></section>
+<ul class="sheets" aria-label="The same sentence in five settings">
+  <li class="s1"><b>Larger text</b><span>Our doors open at nine.</span></li>
+  <li class="s2"><b>High contrast</b><span>Our doors open at nine.</span></li>
+  <li class="s3"><b>Wider spacing</b><span>Our doors open at nine.</span></li>
+  <li class="s4"><b>Reading ruler</b><span>Our doors open at nine.</span></li>
+  <li class="s5"><b>Read aloud</b><span>Our doors <mark>open</mark> at nine.</span></li>
+</ul>
+<section class="band"><div class="in">
+  <h2>What each tool does</h2>
+  <p>Choose “Try it” to use a tool. Reset on the bar puts everything back.</p>
+  <div class="tools" id="tools"></div>
+</div></section>
+<section class="band soft"><div class="in">
+  <h2>A sample page to try it on</h2>
+  <p class="small">The organisation and details below are invented for this demonstration.</p>
+  <div class="two">
+    <article>
+      <h3>Riverside library reopens after its retrofit</h3>
+      <p>The library on Mill Lane opens again on Monday after eighteen months of building work. The retrofit keeps the 1931 reading room and adds a lift, quieter study rooms and a step-free entrance from the car park.</p>
+      <p>The old glazing let out so much heat that the top floor was closed most winters. New windows and a heat pump should cut the building’s energy use by about half. Choose Dictionary on the bar, then the word “retrofit” or “glazing”, to see a definition.</p>
+      <h3>What is new</h3>
+      <ul><li>A lift to all three floors</li><li>Forty study desks, each with its own light</li><li>A children’s room that opens on to the garden</li></ul>
+      <p>You can <a href="#tools">see the list of tools</a> or carry on to the opening times.</p>
+      <h3>Opening times</h3>
+      <div class="scroll"><table><thead><tr><th scope="col">Day</th><th scope="col">Opens</th><th scope="col">Closes</th></tr></thead><tbody><tr><td>Monday to Friday</td><td>9.00</td><td>18.00</td></tr><tr><td>Saturday</td><td>10.00</td><td>16.00</td></tr><tr><td>Sunday</td><td>Closed</td><td>Closed</td></tr></tbody></table></div>
+    </article>
+    <form class="card" id="book">
+      <h3>Book a desk</h3>
+      <label for="nm">Name</label><input id="nm" autocomplete="off">
+      <label for="dy">Day you would like</label><input id="dy" autocomplete="off">
+      <p style="margin-top:14px"><button class="btn" type="submit">Book desk</button></p>
+      <p class="small" id="done" role="status">Sample form: nothing is sent.</p>
+    </form>
+  </div>
+</div></section>
+<section class="band"><div class="in">
+  <h2>On phones, tablets and computers</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th scope="col">Device</th><th scope="col">Where the toolbar sits</th><th scope="col">How tools are used</th></tr></thead><tbody>
+    <tr><th scope="row">Phone</th><td data-l="Toolbar">Along the bottom, with “All tools” opening the full labelled set</td><td data-l="Use">Tap text to hear it; the ruler and mask follow your finger</td></tr>
+    <tr><th scope="row">Tablet</th><td data-l="Toolbar">Across the top, on two or three rows</td><td data-l="Use">Touch, mouse or keyboard</td></tr>
+    <tr><th scope="row">Computer</th><td data-l="Toolbar">Across the top, or the bottom if the visitor prefers</td><td data-l="Use">Mouse or keyboard; Alt + Shift + A opens and closes the bar</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:14px">Choices are remembered on the visitor’s own device. They are not sent to a server and no account is needed.</p>
+</div></section>
+<section class="band soft"><div class="in two">
+  <div>
+    <h2>Adding it to a website</h2>
+    <p>Any website needs one line before the closing body tag. WordPress sites use the plugin instead, with its colour and position under Settings.</p>
+    <pre tabindex="0"><code>&lt;script src="/access-toolbar.js" defer&gt;&lt;/script&gt;</code></pre>
+    <p>The button colour, corner, label and list of tools can be set separately for each site.</p>
+  </div>
+  <div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>Reading voices come from the visitor’s device, so they vary.</li>
+      <li>Translation happens in the page where the browser supports it. Elsewhere it opens Google Translate.</li>
+      <li>Dictionary lookups send the chosen word to an online English dictionary.</li>
+      <li>Voice control needs a microphone and works in Chrome, Edge and Safari.</li>
+      <li>Downloading the page as audio is not included.</li>
+      <li>The toolbar helps visitors read. It does not by itself make a site meet WCAG, which depends on the site’s own code.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<script>
+{
+window.AccessToolbarConfig={glossary:{retrofit:'Adding new equipment or materials to an existing building, often to make it use less energy.',glazing:'The glass in windows, or the work of fitting it.'}};
+const T=[['play','Read aloud','Speaks the page and highlights the text. Choose any paragraph to hear it.'],['read','Reading options','Voice, speed, automatic play and a movable player.'],['voice','Voice control','Use the toolbar by speaking to it.'],['bigger','Larger text','Grows all text, up to double size.'],['font','Font and spacing','Nine typefaces, including Open Dyslexic and Lexend, with extra spacing.'],['theme','Colours','Twenty themes, monochrome, or your own colours.'],['focus','Focus text','Bolds the first part of each word to guide the eye.'],['ruler','Reading ruler','A bar that keeps your place, in ten colours.'],['mask','Screen mask','Covers all but a strip, across or down the page.'],['page','Page options','Pause movement, hide images, show image descriptions, or plain text.'],['translate','Translate','Offers the page in 135 languages.'],['dictionary','Dictionary','Choose a word to see its meaning.'],['structure','Page structure','Jump to any heading or link.'],['cursor','Cursor','Four pointer sizes, black or white, on devices with a mouse.'],['noise','Focus audio','Soft background sound.'],['reset','Reset','Puts the page back as it was.']];
+document.getElementById('tools').innerHTML=T.map(t=>`<div class="tool"><h3>${t[1]}</h3><p>${t[2]}</p><button class="try" type="button" data-t="${t[0]}" aria-label="Try ${t[1]}">Try it</button></div>`).join('');
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)window.AccessToolbar.run(b.dataset.t)});
+document.getElementById('open-bar').addEventListener('click',()=>window.AccessToolbar.toggle());
+document.getElementById('book').addEventListener('submit',e=>{e.preventDefault();document.getElementById('done').textContent='Desk booked in this sample only. Nothing was sent.'});
+}
+</script>
+<script src="access-toolbar.js" data-open="true"></script>
+</html>
