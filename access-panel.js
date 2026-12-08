@@ -64,6 +64,9 @@ var X = ':not(access-panel)', C = 'html[data-acp-contrast] ';
 var pageCss = h('style', { id: 'access-panel-page' });
 pageCss.textContent = [
   'html[data-acp-measuring] *{transition:none!important}',
+  /* When the browser scrolls to a focused or linked item, stop above the floating button (WCAG 2.4.11).
+     Zero specificity, so a site's own scroll-padding wins. */
+  ':where(html){scroll-padding-bottom:' + (84 + offset) + 'px}',
   /* Reading spacing: the WCAG 1.4.12 text-spacing values */
   'html[data-acp-spacing] body *' + X + '{line-height:1.8!important;letter-spacing:.12em!important;word-spacing:.16em!important}',
   'html[data-acp-spacing] body :is(p,li,dd,blockquote)' + X + '{margin-bottom:2em!important}',
