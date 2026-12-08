@@ -82,6 +82,9 @@ pageCss.textContent = [
   C + 'body :is(button,input,select,textarea,[role=button],[role=textbox],[role=combobox])' + X + '{border:2px solid #fff!important}',
   C + 'body ::placeholder{color:#d0d0d0!important;-webkit-text-fill-color:#d0d0d0!important;opacity:1!important}',
   C + 'body :focus-visible{outline:3px solid #ffe14d!important;outline-offset:2px!important}',
+  /* Chip-style options (a hidden checkbox or radio styled through the element after it): every background is
+     black in high contrast, so mark the selected ones in yellow */
+  C + 'body :is(input[type=checkbox],input[type=radio]):checked+*' + X + '{outline:3px solid #ffe14d!important;outline-offset:2px!important;color:#ffe14d!important;font-weight:700!important}',
   '@media print{access-panel{display:none!important}}'
 ].join('\n');
 
