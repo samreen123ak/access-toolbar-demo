@@ -232,6 +232,27 @@ function toggle() { if (isOpen()) close(true); else open(); }
 ui.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); } });
 panel.addEventListener('focusout', function (e) { if (e.relatedTarget && !sh.contains(e.relatedTarget)) close(false); });
 doc.addEventListener('pointerdown', function (e) { if (isOpen() && e.composedPath().indexOf(host) < 0) close(false); }, true);
+/* Keep the focused item clear of the floating button (WCAG 2.4.11). scroll-padding covers most cases, but a
+   visually hidden checkbox inside a styled chip is only 1px, so the browser scrolls that into view and the chip
+   itself can end under the button. Measure what is actually seen and nudge the page up if it touches the button. */
+function seenBox(el) {
+  var r = el.getBoundingClientRect();
+  if (r.width > 4 && r.height > 4) return r;
+  var vis = (el.labels && el.labels[0]) || el.nextElementSibling || el.parentElement;
+  return vis ? vis.getBoundingClientRect() : r;
+}
+doc.addEventListener('focusin', function (e) {
+  var el = e.target;
+  if (!el || el === host || !el.getBoundingClientRect) return;
+  requestAnimationFrame(function () {
+    if (doc.activeElement !== el) return;
+    var r = seenBox(el), b = launch.getBoundingClientRect(), gap = 12;
+    var across = r.left < b.right + gap && r.right > b.left - gap;
+    var under = r.bottom > b.top - gap && r.top < b.bottom;
+    var room = b.top - gap - r.height;            /* only when the item fits above the button */
+    if (across && under && room > 0) window.scrollBy({ top: r.bottom - (b.top - gap), behavior: 'instant' });
+  });
+}, true);
 addEventListener('storage', function (e) { if (e.key === KEY) { S = Object.assign({}, BLANK); load(); commit(true); } });
 
 /* Re-apply when the page adds or replaces content, e.g. a new step in a web app. */
